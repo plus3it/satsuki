@@ -1,2 +1,2 @@
 pipenv==2026.12.4
-virtualenv==21.15.14
+virtualenv==21.16.0
