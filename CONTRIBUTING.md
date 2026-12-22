@@ -72,10 +72,8 @@ open the pull request.
 
 For pull request acceptance, you should:
 
-1.  Make sure CI (e.g., Travis CI and AppVeyor) are successful
+1.  Make sure CI (the `build.yml` and `lint.yml` GitHub Actions workflows) is
+    successful
 2.  Update documentation whenever making changes to the API or functionality.
-3.  Add a note to `CHANGELOG.md` about the changes. Include a link to the
-    pull request.
 
 [0]: https://github.com/plus3it/satsuki/issues
-[1]: https://travis-ci.org/plus3it/satsuki/pull_requests
