@@ -59,9 +59,8 @@ click.disable_unicode_literals_warning = True
     "repo",
     envvar="SATS_REPO",
     default=None,
-    help="[Required] Either the tag name OR the "
-    + "--latest option must be provided. If both are used, tag name "
-    + "takes precedence.",
+    help="[Required] The GitHub repository to work with. "
+    + "Not needed if --slug is provided.",
 )
 @click.option(
     "--user",
@@ -69,9 +68,8 @@ click.disable_unicode_literals_warning = True
     "user",
     envvar="SATS_USER",
     default=None,
-    help="[Required] Either the tag name OR the "
-    + "--latest option must be provided. If both are used, tag name "
-    + "takes precedence.",
+    help="[Required] The owner of the repository to work with. "
+    + "Not needed if --slug is provided.",
 )
 @click.option(
     "--rel-name",
