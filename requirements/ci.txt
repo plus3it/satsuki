@@ -1,2 +1,2 @@
-pipenv==2026.16.0
+pipenv==2026.17.3
 virtualenv==21.19.0
