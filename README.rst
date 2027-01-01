@@ -5,21 +5,12 @@ Satsuki
 .. image:: https://img.shields.io/github/license/plus3it/satsuki.svg
     :target: ./LICENSE
     :alt: License
-.. image:: https://travis-ci.org/plus3it/satsuki.svg?branch=master
-    :target: http://travis-ci.org/plus3it/satsuki
-    :alt: Build Status
-.. image:: https://ci.appveyor.com/api/projects/status/9f0bdlgdc9em6bqc?svg=true
-    :target: https://github.com/plus3it/satsuki
-    :alt: Build Status
 .. image:: https://img.shields.io/pypi/pyversions/satsuki.svg
     :target: https://pypi.python.org/pypi/satsuki
     :alt: Python Version Compatibility
 .. image:: https://img.shields.io/pypi/v/satsuki.svg
     :target: https://pypi.python.org/pypi/satsuki
     :alt: Version
-.. image:: https://pullreminders.com/badge.svg
-    :target: https://pullreminders.com?ref=badge
-    :alt: Pull Reminder
 
 **Satsuki** (*pronounced SAHT-ski*) is a Python package that helps
 manage GitHub releases and release assets.
@@ -87,7 +78,7 @@ OS/machine specific binary using
 
 **Step 4: Setup the Travis YAML Before Deploy Step**
 
-Next, ssign
+Next, assign
 values to environment variables so that Satsuki can use them to
 create the release and tag. Optionally, you can
 also use
@@ -153,7 +144,7 @@ Release/Satsuki Related
 Local logging can be configured in ``satsuki/logging.conf``.
 
 ================  ===============   ==========================================
-ENV VAR           CL Options        Desciption
+ENV VAR           CL Options        Description
 ================  ===============   ==========================================
 SATS_TOKEN        --token           **[Required]** An OAUTH token with
                                     repo access.
@@ -163,7 +154,7 @@ SATS_COMMAND      -c, --command     The operation to perform on the GitHub
                                     file is provided, the file (release
                                     asset) is deleted instead of the release.
                                     *Default:* ``upsert``
-SATS_RECREATE_OK  --recreate        **[Flag]** Indicates whether a release
+SATS_RECREATE_OK  --recreate-ok   **[Flag]** Indicates whether a release
                                     commitish can be updated by deleting
                                     and recreating the release. Otherwise,
                                     a release cannot be updated with a new
@@ -208,7 +199,7 @@ Tag Related
 -----------
 
 ================  ===============   ==========================================
-ENV VAR           CL Options        Desciption
+ENV VAR           CL Options        Description
 ================  ===============   ==========================================
 SATS_TAG          -t, --tag         **[Required]** Either the tag
                                     *OR* the ``--latest`` option must be
@@ -258,10 +249,10 @@ file. Otherwise, there must be the same number of labels and/or MIME types as
 files, or an error will be thrown.
 
 ================  ===============   ==========================================
-ENV VAR           CL Options        Desciption
+ENV VAR           CL Options        Description
 ================  ===============   ==========================================
 SATS_FILE         -f, --file        File(s) to be uploaded as release asset(s).
-                                    If the file name contains an asterik (*)
+                                    If the file name contains an asterisk (*)
                                     it will be treated as a POSIX-style glob
                                     and all matching files will be uploaded.
                                     This option can be used multiple times
@@ -288,7 +279,7 @@ SATS_FILES_FILE   --files-file      Name of JSON file with information about
                                     file(s) to upload.
                                     See below.
                                     *Default: Will look for*
-                                    ``gravitybee-files.json``
+                                    ``.gravitybee/gravitybee-files.json``
 ================  ===============   ==========================================
 
 
@@ -301,7 +292,7 @@ substituted using information from GravityBee.
 Whether variables are replaced depends
 on all the following conditions being met:
 
-* The GravityBee info file (``gravitybee-info.json``) is in
+* The GravityBee info file (``.gravitybee/gravitybee-info.json``) is in
   the current directory.
 * The file is correctly formatted JSON.
 * The file uses the correct structure defined by GravityBee.
@@ -319,7 +310,7 @@ environment variables to prevent premature substitution.
 These are the variables you can use.
 
 =====================   ==========================================
-VARIABLE                Desciption
+VARIABLE                Description
 =====================   ==========================================
 $gb_pkg_ver             The version of the package extracted by
                         GravityBee from setup.py or setup.cfg.
@@ -350,7 +341,7 @@ Satsuki is run. A file in the correct format is generated by
 `GravityBee <https://github.com/plus3it/gravitybee>`_.
 
 Satsuki will always look in the current directory for a GravityBee
-files file (``gravitybee-files.json``). If found, Satsuki will
+files file (``.gravitybee/gravitybee-files.json``). If found, Satsuki will
 upload the specified files. To avoid this behavior, remove a
 GravityBee files file from the current directory. You can also use
 a GravityBee files file in another location, besides the current
